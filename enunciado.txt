@@ -1,0 +1,23 @@
+Desarrollo API REST Contactos Musica
+
+API de contactos (FastAPI + MySQL) 
+- Base de datos	        Guardar contactos, categorías, países y medios de contacto	MySQL
+- API de contactos	CRUD, búsqueda, paginación y filtrado de contactos		FastAPI + SQLAlchemy/SQLModel
+
+    -Alta de Contacto: Recibe los datos de un contacto y lo añade a
+    la base de datos. El mismo email no puede aparecer dos veces en mismo
+    curso. Devuelve el alumno añadido. Si no se pudo añadir
+    error con codigo de estado 409
+    -Listado de contactos. Devuelve todos los contactos
+    -Contactos por medio, país, categoria. 
+    -Eliminar por email. Elimina el contacto con dicho email. Devuelve
+    el contacto eliminado
+
+Aclaración: El idContacto no se proporciona al dar de alta un contacto
+Se genera automáticamente
+
+API de analítica/consumo (FastAPI)
+- Consumir la API de contactos y calcular agrupaciones	FastAPI + HTTPX
+
+dashboard interactivo (Streamlit)
+- Dashboard, filtros, tablas y gráficos	Streamlit
