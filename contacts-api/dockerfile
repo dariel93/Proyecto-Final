@@ -1,6 +1,16 @@
 FROM python:3.15-slim
-ADD ./app app
-ENV HOST_DB=10.95.146.198
-RUN pip install --no-cache-dir -r /app/requirements.txt
-WORKDIR /app
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HOST_DB=10.95.146.198
+
+WORKDIR /code
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY ./app ./app
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.app:app", "--host", "0.0.0.0", "--port", "8000"]

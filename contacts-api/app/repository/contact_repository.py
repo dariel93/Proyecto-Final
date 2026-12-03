@@ -1,19 +1,19 @@
-from model.alumnos_model import Alumno
+from model.contact_model import Contact
 from config.app_config import connection_pool
 
-class Alumnos_Repository:
+class Contact_Repository:
     
-    def save(self, alumno:Alumno):
-        sql = "INSERT INTO alumnos VALUES (%s,%s,%s,%s,%s)"
+    def save(self, contact:Contact):
+        sql = "INSERT INTO contactos VALUES (%s,%s,%s,%s,%s,%s,%s)"
         con = connection_pool.get_connection()
         cursor = con.cursor()
-        cursor.execute(sql, (alumno.idAlumno, alumno.nombre, alumno.curso, alumno.email, alumno.nota))
+        cursor.execute(sql, (contact.idContacto, contact.nombre, contact.apellidos, contact.email, contact.medio, contact.categoria, contact.pais))
         con.commit()
         con.close()
-        return alumno
+        return contact
     
     def find_all(self):
-        sql="SELECT * FROM alumnos"
+        sql="SELECT * FROM contactos"
         con=connection_pool.get_connection()
         cursor=con.cursor(dictionary=True)
         cursor.execute(sql)
